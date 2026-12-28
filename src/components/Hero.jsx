@@ -48,7 +48,7 @@ const Hero = () => (
           </div>
           <div className="profile-photo-wrap">
             <img
-              src="/public/Satyam1.png"
+              src="/images/Satyam1.png"
               alt="A developer workspace with a laptop and code editor"
               className="profile-photo"
               loading="eager"

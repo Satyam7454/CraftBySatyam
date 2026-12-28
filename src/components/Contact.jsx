@@ -21,8 +21,8 @@ const Contact = () => {
     const form = event.currentTarget;
     const formData = new FormData(form);
     formData.append("access_key", accessKey);
-    formData.append("subject", "New portfolio contact message");
-    formData.append("from_name", "Portfolio Website");
+    formData.append("subject", "New message from your website");
+    formData.append("from_name", "Your Website");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -93,7 +93,11 @@ const Contact = () => {
                 <p className="status-error">Something went wrong. Please try again in a little while.</p>
               )}
               {status === "config" && (
-                <p className="status-config">The contact form is not configured yet. Add VITE_WEB3FORMS_ACCESS_KEY to your .env file.</p>
+                <p className="status-config">
+                  Contact form setup is missing. In Netlify, add
+                  {" "}VITE_WEB3FORMS_ACCESS_KEY under Site configuration → Environment variables,
+                  then trigger a new deploy. Your local .env file is not uploaded to Netlify.
+                </p>
               )}
             </div>
           </form>
